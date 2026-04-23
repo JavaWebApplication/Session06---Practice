@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}"
+      th:with="pageTitle='Chi Tiết Sách'"> <body>
+<div layout:fragment="content">
+    <div th:if="${book != null}" style="background: #f9f9f9; padding: 20px; border-radius: 8px; border: 1px solid #ddd;">
+        <h2 th:text="${book.title}" style="color: #2c3e50;">Tên Sách</h2>
+        <hr>
+        <p><strong>Mã sách:</strong> <span th:text="${book.id}"></span></p>
+        <p><strong>Tác giả:</strong> <span th:text="${book.author}"></span></p>
+        <p><strong>Giá niêm yết:</strong> <span th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'" style="color: red; font-size: 1.2em;"></span></p>
+    </div>
+
+    <div th:unless="${book != null}">
+        <h3 style="color: red;">Rất tiếc, không tìm thấy cuốn sách này!</h3>
+    </div>
+
+    <br>
+    <a th:href="@{/books}" style="text-decoration: none; padding: 10px 15px; background: #3498db; color: white; border-radius: 5px;">&laquo; Quay lại danh sách</a>
+</div>
+</body>
+</html>

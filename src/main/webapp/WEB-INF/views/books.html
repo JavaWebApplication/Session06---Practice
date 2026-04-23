@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/main-layout}"
+      th:with="pageTitle='Danh Sách Ấn Phẩm'"> <body>
+<div layout:fragment="content">
+    <table>
+        <thead>
+        <tr><th>ID</th><th>Tên Sách</th><th>Tác Giả</th><th>Giá Bán</th><th>Thao Tác</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="book : ${books}" th:classappend="${book.price >= 300000} ? 'highlight-row' : ''">
+            <td th:text="${book.id}"></td>
+            <td th:text="${book.title}"></td>
+            <td th:text="${book.author}"></td>
+            <td th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} + ' VNĐ'"></td>
+            <td>
+                <a th:href="@{|/books/${book.id}|}" style="color: #2980b9; font-weight: bold;">Xem Chi Tiết</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
